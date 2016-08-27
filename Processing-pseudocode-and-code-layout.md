@@ -28,15 +28,15 @@ _We need to find a way to generated sounds in Processing -- look into sound-gene
 # Code snippets
 ### Global definitions ###
 Import libraries; initialize some variables to process serial input
+```processing
+import processing.serial.*;
 
-    import processing.serial.*;
-
-    int end = 10;    // the number 10 is ASCII for linefeed (end of serial.println)
-    String serial;   // declare a new string called 'serial' 
-    Serial port;     // The serial port, this is a new instance of the Serial class (an Object)
-
-Initialize an instance of minim, and declare audioSample variables for different sounds. 
+int end = 10;    // the number 10 is ASCII for linefeed (end of serial.println)
+String serial;   // declare a new string called 'serial' 
+Serial port;     // The serial port, this is a new instance of the Serial class (an Object)
 ```
+Initialize an instance of minim, and declare audioSample variables for different sounds. 
+```processing
 Minim minim; //initialize an instance of minim
 
 audioSample sound1;
@@ -62,7 +62,7 @@ Declare some global variables, as necessary.
 
 ### Setup ###
 ####Load sound files, open serial ports etc.####
-```
+```processing
 void setup() {
   //create a new instance of minim
   minim = new Minim(this);
@@ -84,7 +84,7 @@ Remember to initialize `soundType` to some default value.
 
 ###Draw###
 ####Get serial data and parse it####
-```
+```processing
 void draw() {
  
   //if there is data coming from the serial port read it/ store it
@@ -108,7 +108,7 @@ void draw() {
 This depends on the physical device we use to allow users to select their sound type. Possibilities include buttons or capacitive sensing.
 
 #### Determine color and play sounds ####
-```
+```processing
 for (int x = 0; x++; x <= numberOfSensors) {
 
     //determine color, update oldColor and newColor
@@ -134,7 +134,7 @@ for (int x = 0; x++; x <= numberOfSensors) {
 ```
 `if(soundType == 3)` to be determined soon.
 #### To cap it off... ####
-```
+```processing
   } //end if serial != null
 }//end draw
 ```
