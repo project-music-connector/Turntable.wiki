@@ -8,7 +8,7 @@ We have three types of sounds, implemented as follows:
 **Single sample sounds (a sound file)**
 
 Play the sound when the status changes from 0 to 1. Stop the sound when the status changes from 1 to 0. The status has changed if `newColor` and `oldColor` are different. This is done in if-statements for each sensor.
-Sound files are called using the minim library.
+Sound files are called using the Sound library.
 
 **Repeated sample sounds (a sound file, repeated, WrapBeats-style)**
 
@@ -16,40 +16,39 @@ While `newColor` is equal to 1, play the sound with a delay of `soundDelay`, rep
 
 **Continuous, generated sounds**
 
-_We need to find a way to generated sounds in Processing -- look into sound-generation libraries._
+_We need to find a way to generated sounds in Processing -- look into the Sound library._
 
 ### Arrays ###
 `numberOfSensors`: integer number of sensors.  
 `sensors`: holds sensor values. Length: numberOfSensors.  
 `newColors`: holds detected color. Length: numberOfSensors. Initialized to all 1s.  
 `oldColors`: holds the previous color. Length: numberOfSensors.  
-`collection`: holds the array of audioSamples. Length: numberOfSensors.  
+`collection`: holds the array of SoundFiles. Length: numberOfSensors.  
 
 # Code snippets
 ### Global definitions ###
 Import libraries; initialize some variables to process serial input
 ```processing
+import import processing.sound.*;
 import processing.serial.*;
 
 int end = 10;    // the number 10 is ASCII for linefeed (end of serial.println)
 String serial;   // declare a new string called 'serial' 
 Serial port;     // The serial port, this is a new instance of the Serial class (an Object)
 ```
-Initialize an instance of minim, and declare audioSample variables for different sounds. 
+Declare SoundFile variables for different sounds. 
 ```processing
-Minim minim; //initialize an instance of minim
-
-audioSample sound1;
-audioSample sound2;
+SoundFile sound1;
+SoundFile sound2;
 etc.
 
 //define integer numberOfSensors
 int numberOfSensors = 10;
 //initialize configuration array which will contain audio sample objects
-AudioSample [] collection = new AudioSample[numberOfSensors];
+SoundFile [] collection = new SoundFile[numberOfSensors];
 
 //create collections arrays
-AudioSample [] collection1 = {SAMPLE SOUNDS};
+SoundFile [] collection1 = {SAMPLE SOUNDS};
 etc.
 
 //create color arrays
@@ -64,12 +63,10 @@ Declare some global variables, as necessary.
 ####Load sound files, open serial ports etc.####
 ```processing
 void setup() {
-  //create a new instance of minim
-  minim = new Minim(this);
   
-  //load sound.wav files from data folder and assign them to the initialized variables
-  sound1 = minim.loadSample( "sound1.wav", 512);
-  sound2 = minim.loadSample( "sound2.wav", 512);
+  //initialize SoundFile objects
+  sound1 = new SoundFile(this, "sound1.wav");
+  sound2 = new SoundFile(this, "sound2.wav");
 
   //serial reading code
   //when testing, this next line should be the ONLY line to cause an error: ArrayIndexOutOfBoundsExcpetion: 0
@@ -121,15 +118,16 @@ for (int x = 0; x++; x <= numberOfSensors) {
     //play sounds
     if(soundType == 1) {         //if single sounds
         if(newColors[x] - oldColors[x] == 1) //if we have gone from white to black, 
-            collection[x].trigger();         //play sound
+            collection[x].play();            //play sound
         if(oldColors[x] - newColors[x] == 1) //if we have gone from black to white,
-            stop();                          //stop sound (OPTIONAL)
+            collection[x].stop();            //stop sound (OPTIONAL)
     } //end if
     
-    if(soundType == 2) {         //if repeated sounds
-        if(newColor[x] == 1) {   //if the color is black
-            configuration[x].trigger(); //play the sound, allow for a momentary delay. 
+    if(soundType == 2) {                //if repeated sounds
+        if(newColor[x] == 1) {          //if the color is black
+            configuration[x].play();    //play the sound, allow for a momentary delay. 
             delay(delay_num);           //As processing loops back around, the sound should repeat.
+        } //end if
     } //end if
 ```
 `if(soundType == 3)` to be determined soon.
