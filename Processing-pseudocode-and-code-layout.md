@@ -53,7 +53,7 @@ etc.
 
 //create color arrays
 int [] newColors = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
-int [] oldColors = newColors;
+int [] oldColors = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 ```
 Declare some global variables, as necessary.  
 `threshold` is the variable for the difference between white and black (somewhere between 0 and 1024).  
@@ -93,13 +93,15 @@ void draw() {
   if (serial != null) { 
     //sensor input from Arduino, each value is separated and split depending on the ','
     //and then saved in separate cells of the array so we can access each 
-    String[] infraredSensorInput = split(serial, ','); 
-    //can help to print these to console at this point to check it's working
-    // println(infraredSensorInput[]); 
+    String[] serialInput = split(serial, ','); 
         
-    //convert the string inputs that are stored in the infraredSensorInput array to ints so we can use them numerically
-    int sensors [];//Array that we will store the the infrared sensor input from Arduino after we have converted it to int
-    sensors = int(infraredSensorInput);
+    //convert the string inputs that are stored in the serialInput array to ints so we can use them numerically
+    //convert the string inputs that are stored in the serialInputInt array, which will then be further decomposed
+    serialInputInt = int(serialInput);
+    
+    //create infrared sensor array
+    int[] irSensors = new int[numberOfSensors];
+    arrayCopy(serialInputInt, 0, irSensors, 0, numberOfSensors);
 ```
 #### Determine sound type ####
 This depends on the physical device we use to allow users to select their sound type. Possibilities include buttons or capacitive sensing.
@@ -117,9 +119,9 @@ for (int x = 0; x++; x <= numberOfSensors) {
     
     //play sounds
     if(soundType == 1) {         //if single sounds
-        if(newColors[x] - oldColors[x] == 1) //if we have gone from white to black, 
+        if(newColors[x] - oldColors[x] == -1) //if we have gone from white to black, 
             collection[x].play();            //play sound
-        if(oldColors[x] - newColors[x] == 1) //if we have gone from black to white,
+        if(oldColors[x] - newColors[x] == -1) //if we have gone from black to white,
             collection[x].stop();            //stop sound (OPTIONAL)
     } //end if
     
