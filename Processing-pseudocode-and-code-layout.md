@@ -42,6 +42,9 @@ SoundFile sound1;
 SoundFile sound2;
 etc.
 
+TriOsc triangle;
+etc.
+
 //define integer numberOfSensors
 int numberOfSensors = 10;
 //initialize configuration array which will contain audio sample objects
@@ -67,6 +70,10 @@ void setup() {
   //initialize SoundFile objects
   sound1 = new SoundFile(this, "sound1.wav");
   sound2 = new SoundFile(this, "sound2.wav");
+
+  //initialize generated sound objects
+  triangle = new TriOsc(this);
+  etc.
 
   //serial reading code
   //when testing, this next line should be the ONLY line to cause an error: ArrayIndexOutOfBoundsExcpetion: 0
@@ -116,15 +123,20 @@ for (int x = 0; x++; x <= numberOfSensors) {
         newColors[x] = 1;
     else                        //otherwise, color is black
         newColors[x] = 0;
-    
+```
+#### Playing Sound type 1 ####
+```processing
     //play sounds
     if(soundType == 1) {         //if single sounds
         if(newColors[x] - oldColors[x] == -1) //if we have gone from white to black, 
-            collection[x].play();            //play sound
+            collection[x].play();             //play sound
         if(oldColors[x] - newColors[x] == -1) //if we have gone from black to white,
-            collection[x].stop();            //stop sound (OPTIONAL)
+            collection[x].stop();             //stop sound (OPTIONAL)
     } //end if
-    
+```
+
+#### Playing Sound type 2 ####    
+```processing
     if(soundType == 2) {                //if repeated sounds
         if(newColor[x] == 1) {          //if the color is black
             configuration[x].play();    //play the sound, allow for a momentary delay. 
@@ -132,9 +144,12 @@ for (int x = 0; x++; x <= numberOfSensors) {
         } //end if
     } //end if
 ```
-`if(soundType == 3)` to be determined soon.
-#### To cap it off... ####
+
+#### Playing Sound type 3 ####
 ```processing
-  } //end if serial != null
-}//end draw
+    if(soundType == 3) {
+        if(newColors[x] - oldColors[x] == -1)     //if we have gone from white to black, 
+            triangle.play(freq, amp);             //play sound
+        if(oldColors[x] - newColors[x] == -1)     //if we have gone from black to white,
+            triangle.stop();                      //stop sound
 ```
