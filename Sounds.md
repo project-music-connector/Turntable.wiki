@@ -86,14 +86,4 @@ Generated sounds (e.g. white noise, sine osc, etc.)
 10. 
 
 ## Collection 7: Random tones ##
-
-1. 
-2. 
-3. 
-4. 
-5. 
-6. 
-7. 
-8. 
-9. 
-10. 
+Random sine tones, determined in setup() NOT draw().
