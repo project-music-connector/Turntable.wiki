@@ -117,7 +117,6 @@ soundType = int(serialInputInt[10]);
 #### Determine color and play sounds ####
 ```processing
 for (int x = 0; x++; x <= numberOfSensors) {
-
     //determine color, update oldColor and newColor
     oldColors[x] = newColors[x];//oldColor is now equal to the previous value of newColor
     if(sensors[x] <= threshold) //if sensor value below threshold, color is white
@@ -127,24 +126,24 @@ for (int x = 0; x++; x <= numberOfSensors) {
 ```
 #### Playing Sound type 1 ####
 ```processing
-        if(newColors[x] - oldColors[x] == -1) //if we have gone from white to black, 
-            collection[x].play();             //play sound
-        if(oldColors[x] - newColors[x] == -1) //if we have gone from black to white,
-            collection[x].stop();             //stop sound (OPTIONAL)
+if(newColors[x] - oldColors[x] == -1) //if we have gone from white to black, 
+    collection[x].play();             //play sound
+if(oldColors[x] - newColors[x] == -1) //if we have gone from black to white,
+    collection[x].stop();             //stop sound (OPTIONAL)
 ```
 
 #### Playing Sound type 2  
 ```processing
-        if(newColor[x] == 1) {          //if the color is black
-            configuration[x].play();    //play the sound, allow for a momentary delay. 
-            delay(delay_num);           //As processing loops back around, the sound should repeat.
-        } //end if
+if(newColor[x] == 1) {          //if the color is black
+    configuration[x].play();    //play the sound, allow for a momentary delay. 
+    delay(delay_num);           //As processing loops back around, the sound should repeat.
+} //end if
 ```
 
 #### Playing Sound type 3 ####
 ```processing
-        if(newColors[x] - oldColors[x] == -1)     //if we have gone from white to black, 
-            triangle.play(freq, amp);             //play sound
-        if(oldColors[x] - newColors[x] == -1)     //if we have gone from black to white,
-            triangle.stop();                      //stop sound
+if(newColors[x] - oldColors[x] == -1)     //if we have gone from white to black, 
+    triangle.play(freq, amp);             //play sound
+if(oldColors[x] - newColors[x] == -1)     //if we have gone from black to white,
+    triangle.stop();                      //stop sound
 ```
