@@ -135,7 +135,7 @@ for (int x = 0; x++; x <= numberOfSensors) {
     } //end if
 ```
 
-#### Playing Sound type 2 ####    
+#### Playing Sound type 2  
 ```processing
     if(soundType == 2) {                //if repeated sounds
         if(newColor[x] == 1) {          //if the color is black
