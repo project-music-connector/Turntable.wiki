@@ -33,16 +33,16 @@ Frequencies:
 ## Collection 3: Weird Noises ##
 Generated sounds (e.g. white noise, sine osc, etc.)
 
-1. 
-2. 
-3. 
-4. 
-5. 
-6. 
-7. 
-8. 
-9. 
-10. 
+1. Square: 40 (between D#1 and E1)
+2. Saw: 77.78 (D#2)
+3. Saw: 2489.02 (D#7)
+4. White noise
+5. Pink noise
+6. White Noise
+7. Sine: 207.65 (G#3)
+8. Sine: 196.00 (G3)
+9. Sine: 185.00 (F#3)
+10. Square: 466.16 (Bb4)
 
 ## Collection 4: Melodies ##
 1 melody per track -- the user is thus allowed to "travel" from song to song. These songs can be simple melodies or full-blown songs.
