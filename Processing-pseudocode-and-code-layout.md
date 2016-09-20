@@ -152,4 +152,5 @@ for (int x = 0; x++; x <= numberOfSensors) {
             triangle.play(freq, amp);             //play sound
         if(oldColors[x] - newColors[x] == -1)     //if we have gone from black to white,
             triangle.stop();                      //stop sound
+    } //end if
 ```
