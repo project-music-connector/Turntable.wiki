@@ -1,20 +1,99 @@
 **Note: brainstorm still in progress!!**
 
-_Since the switch we are using has 7 possible settings, we will have 7 sound collections. Each sound collection must have 10 sounds, each corresponding to the ten different IR sensors. Duplicates are definitely allowed._
+_Since the switch we are using has 7 possible settings, we will have 7 sound collections. Each sound collection must have 10 sounds, each corresponding to the ten different IR sensors. Duplicates are definitely allowed. Tracks are numbered from outside to inside_
 
 ## Collection 1: Drums ##
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
 
-## Collection 2: "8-bit music" ##
+## Collection 2: "8-bit music" Tonal Triangle Oscillations ##
+Use Processing Sound class TriOsc.
+
+Frequencies:
+
+1. C4: 261.63
+2. D4: 293.66
+3. E4: 329.63
+4. F4: 349.23
+5. G4: 392.00
+6. A4: 440.00
+7. B4: 493.88
+8. C5: 523.25
+9. D5: 586.33
+10. E5: 659.25
 
 ## Collection 3: Weird Noises ##
 Generated sounds (e.g. white noise, sine osc, etc.)
 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+
 ## Collection 4: Melodies ##
 1 melody per track -- the user is thus allowed to "travel" from song to song. These songs can be simple melodies or full-blown songs.
+
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
 
 ## Collection 5: Mix 1 ##
 5 outside tracks are percussive, 5 inside tracks are tones/notes
 
-## Collection 6 ##
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
 
-## Collection 7 ##
+## Collection 6: Piano ##
+
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+
+## Collection 7: Random tones ##
+
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
