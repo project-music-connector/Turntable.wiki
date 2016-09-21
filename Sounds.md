@@ -87,5 +87,7 @@ Generated sounds (e.g. white noise, sine osc, etc.)
 9. 9e
 10. 10f
 
+_Sounds from https://www.freesound.org/people/pinkyfinger/packs/4409/_
+
 ## Collection 7: Random tones ##
 Random sine tones, determined in setup() NOT draw().
