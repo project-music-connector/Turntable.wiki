@@ -76,16 +76,16 @@ Generated sounds (e.g. white noise, sine osc, etc.)
 
 ## Collection 6: Piano ##
 
-1. 
-2. 
-3. 
-4. 
-5. 
-6. 
-7. 
-8. 
-9. 
-10. 
+1. 1g-sharp
+2. 2a
+3. 3b-flat
+4. 4b
+5. 5c
+6. 6c-sharp
+7. 7d
+8. 8e-flat
+9. 9e
+10. 10f
 
 ## Collection 7: Random tones ##
 Random sine tones, determined in setup() NOT draw().
