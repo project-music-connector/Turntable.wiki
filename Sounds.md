@@ -3,16 +3,18 @@
 _Since the switch we are using has 7 possible settings, we will have 7 sound collections. Each sound collection must have 10 sounds, each corresponding to the ten different IR sensors. Duplicates are definitely allowed. Tracks are numbered from outside to inside_
 
 ## Collection 1: Drums ##
-1. 
-2. 
-3. 
-4. 
-5. 
-6. 
-7. 
-8. 
-9. 
-10. 
+1. crash-acoustic
+2. tom-acoustic01
+3. openhat-acoustic01
+4. kick-vinyl01
+5. clap-analog
+6. kick-acoustic01
+7. snare-acoustic02
+8. hihat-acoustic01
+9. cowbell-808
+10. perc-laser
+
+_Sounds from http://99sounds.org/drum-samples/_
 
 ## Collection 2: "8-bit music" Tonal Triangle Oscillations ##
 Use Processing Sound class TriOsc.
